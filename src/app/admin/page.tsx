@@ -1,6 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { resetTriageState } from "./actions";
 import { decrypt } from "@/utils/crypto";
+import Link from "next/link";
 
 export default async function AdminDashboard() {
   const supabase = await createClient();
