@@ -56,8 +56,8 @@ export default async function StudentDashboard() {
       <MoodPopup studentId={studentId} hasLoggedToday={hasLoggedMoodToday} />
       <GuidedTour />
 
-      {/* SideNavBar */}
-      <aside className="w-64 fixed left-0 top-0 h-screen bg-surface-container-low border-r border-outline-variant flex flex-col p-2 z-50">
+      {/* SideNavBar (Desktop) */}
+      <aside className="w-64 fixed left-0 top-0 h-screen bg-surface-container-low border-r border-outline-variant flex-col p-2 z-50 hidden md:flex">
         <div className="px-4 py-8">
           <h1 className="text-3xl font-bold text-primary tracking-tight">memor</h1>
           <p className="text-on-surface-variant text-xs uppercase tracking-widest mt-1">
@@ -80,9 +80,25 @@ export default async function StudentDashboard() {
         </nav>
       </aside>
 
+      {/* Mobile Bottom Nav */}
+      <nav className="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-outline-variant/30 flex justify-around items-center p-3 z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <Link href="/student" className="flex flex-col items-center text-primary">
+          <span className="material-symbols-outlined">dashboard</span>
+          <span className="text-[10px] font-medium mt-1">Dashboard</span>
+        </Link>
+        <Link href="/privacy-policy" className="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors">
+          <span className="material-symbols-outlined">shield</span>
+          <span className="text-[10px] font-medium mt-1">Privacy</span>
+        </Link>
+        <Link href="/login" className="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors">
+          <span className="material-symbols-outlined">logout</span>
+          <span className="text-[10px] font-medium mt-1">Switch</span>
+        </Link>
+      </nav>
+
       {/* Main Content */}
-      <main className="ml-64 flex-1 p-10">
-        <header className="flex justify-between items-center mb-6">
+      <main className="md:ml-64 flex-1 p-5 md:p-10 pb-24 md:pb-10">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
           <div>
             <h2 className="text-3xl font-bold text-on-surface">Welcome back, {decryptedName}</h2>
             <div className="flex items-center gap-2 mt-2">

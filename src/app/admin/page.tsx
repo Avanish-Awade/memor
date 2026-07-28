@@ -24,7 +24,7 @@ export default async function AdminDashboard() {
 
   return (
     <div className="flex min-h-screen bg-surface-bright text-on-surface relative">
-      <aside className="w-64 fixed left-0 top-0 h-screen bg-inverse-surface text-inverse-on-surface border-r border-outline/20 flex flex-col p-2 z-50">
+      <aside className="w-64 fixed left-0 top-0 h-screen bg-inverse-surface text-inverse-on-surface border-r border-outline/20 flex-col p-2 z-50 hidden md:flex">
         <div className="px-4 py-8">
           <h1 className="text-3xl font-bold tracking-tight text-error">memor</h1>
           <p className="text-xs uppercase tracking-widest mt-1 opacity-70 text-error-container">Critical Alert Portal</p>
@@ -37,8 +37,20 @@ export default async function AdminDashboard() {
         </nav>
       </aside>
 
-      <main className="ml-64 flex-1 p-10 bg-error-container/5">
-        <header className="flex justify-between items-center mb-8 border-b border-error/20 pb-6">
+      {/* Mobile Bottom Nav */}
+      <nav className="md:hidden fixed bottom-0 left-0 w-full bg-inverse-surface border-t border-outline/20 flex justify-around items-center p-3 z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div className="flex flex-col items-center text-error">
+          <span className="material-symbols-outlined">warning</span>
+          <span className="text-[10px] font-medium mt-1">Alerts ({severeStudents.length})</span>
+        </div>
+        <Link href="/login" className="flex flex-col items-center text-inverse-on-surface/70 hover:text-inverse-on-surface transition-colors">
+          <span className="material-symbols-outlined">logout</span>
+          <span className="text-[10px] font-medium mt-1">Logout</span>
+        </Link>
+      </nav>
+
+      <main className="md:ml-64 flex-1 p-4 md:p-8 pb-24 md:pb-8 bg-error-container/5">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b border-error/20 pb-6">
           <div>
             <h2 className="text-3xl font-bold text-error flex items-center gap-3">
               <span className="material-symbols-outlined text-4xl animate-pulse">emergency</span>

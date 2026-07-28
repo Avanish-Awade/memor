@@ -25,20 +25,20 @@ export default function AssessmentHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 flex justify-between items-center w-full px-10 py-4 shadow-sm bg-surface-bright/80 backdrop-blur-md border-b border-outline-variant/30">
-      <span className="text-2xl font-bold text-primary">memor</span>
-      <div className="flex gap-4">
+    <header className="sticky top-0 z-50 flex flex-col md:flex-row justify-between items-center w-full px-4 md:px-10 py-4 shadow-sm bg-surface-bright/80 backdrop-blur-md border-b border-outline-variant/30 gap-4 md:gap-0">
+      <span className="text-2xl font-bold text-primary self-start md:self-auto">memor</span>
+      <div className="flex gap-2 md:gap-4 w-full md:w-auto">
         <button 
           onClick={() => handleExit("/student")}
-          className="px-6 py-2 rounded-full text-sm bg-surface-container-high text-on-surface hover:opacity-90 transition-all font-medium"
+          className="flex-1 md:flex-none px-4 md:px-6 py-2 rounded-full text-xs md:text-sm bg-surface-container-high text-on-surface hover:opacity-90 transition-all font-medium text-center"
         >
           Return to Dashboard
         </button>
         <button 
           onClick={() => handleExit("https://weschool.edu")} // Mock Juno/University hub exit
-          className="px-6 py-2 rounded-full text-sm bg-secondary-container text-on-secondary-container hover:opacity-90 transition-all font-medium"
+          className="flex-1 md:flex-none px-4 md:px-6 py-2 rounded-full text-xs md:text-sm bg-secondary-container text-on-secondary-container hover:opacity-90 transition-all font-medium text-center"
         >
-          Exit to University Hub
+          Exit to Hub
         </button>
       </div>
     </header>

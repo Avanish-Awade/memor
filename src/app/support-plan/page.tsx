@@ -9,8 +9,8 @@ export default async function SupportPlanPage({
 
   return (
     <div className="min-h-screen bg-surface-bright flex flex-col">
-      <header className="sticky top-0 z-50 flex justify-between items-center w-full px-10 py-4 shadow-sm bg-surface-bright/80 backdrop-blur-md border-b border-outline-variant/30">
-        <span className="text-2xl font-bold text-primary">memor</span>
+      <header className="sticky top-0 z-50 flex justify-between items-center w-full px-4 md:px-10 py-4 shadow-sm bg-surface-bright/80 backdrop-blur-md border-b border-outline-variant/30">
+        <span className="text-xl md:text-2xl font-bold text-primary">memor</span>
         <Link
           href="/student"
           className="px-6 py-2 rounded-full text-sm bg-secondary-container text-on-secondary-container hover:opacity-90 transition-all font-medium"
@@ -19,11 +19,11 @@ export default async function SupportPlanPage({
         </Link>
       </header>
 
-      <main className="flex-grow flex items-center justify-center p-4">
+      <main className="flex-grow flex items-center justify-center p-4 md:p-10 pb-20">
         <div className="w-full max-w-3xl">
           {severity === "Low" && (
-            <div className="bg-white/70 backdrop-blur-md p-10 rounded-3xl border border-outline-variant shadow-sm text-center">
-              <span className="material-symbols-outlined text-7xl text-primary mb-6">spa</span>
+            <div className="bg-white/70 backdrop-blur-md p-6 md:p-10 rounded-3xl border border-outline-variant shadow-sm text-center">
+              <span className="material-symbols-outlined text-5xl md:text-7xl text-primary mb-6">spa</span>
               <h1 className="text-4xl font-bold text-on-surface mb-4">You're doing okay.</h1>
               <p className="text-lg text-on-surface-variant mb-8 max-w-xl mx-auto">
                 Your check-in indicates a manageable level of stress. We highly recommend continuing your restorative habits by utilizing the resources on your dashboard.
