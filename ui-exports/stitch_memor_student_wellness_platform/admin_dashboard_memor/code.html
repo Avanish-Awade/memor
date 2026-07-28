@@ -1,0 +1,435 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>memor | Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(233, 236, 239, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bfc9c1; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-bright": "#f6faff", "inverse-primary": "#a1cceb", "on-background": "#001e2e", primary: "#1e4c66", "on-tertiary-fixed-variant": "#404940", outline: "#707973", "on-error-container": "#93000a", secondary: "#356668", "surface-container": "#dff0ff", "on-secondary-fixed": "#002021", "tertiary-container": "#586158", "secondary-fixed": "#b9ecee", "on-primary-fixed-variant": "#1d4b65", "on-error": "#ffffff", "primary-fixed": "#c7e7ff", "primary-container": "#39647f", "surface-container-highest": "#c7e7ff", "on-secondary-fixed-variant": "#1a4e50", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#9ecfd1", "inverse-surface": "#00344c", surface: "#f6faff", "surface-container-low": "#eaf5ff", error: "#ba1a1a", background: "#f6faff", "tertiary-fixed-dim": "#c0c9be", "tertiary-fixed": "#dce5d9", "inverse-on-surface": "#e5f2ff", "on-primary-container": "#b4dfff", "on-tertiary-fixed": "#161d16", "on-secondary": "#ffffff", tertiary: "#414941", "primary-fixed-dim": "#a1cceb", "on-primary-fixed": "#001e2e", "surface-variant": "#c7e7ff", "on-secondary-container": "#3c6c6e", "surface-tint": "#38637e", "surface-container-high": "#d3ebff", "on-tertiary": "#ffffff", "secondary-container": "#b9ecee", "on-tertiary-container": "#d3dcd0", "error-container": "#ffdad6", "surface-dim": "#b5dfff", "on-surface": "#001e2e", "on-primary": "#ffffff", "on-surface-variant": "#404943", "outline-variant": "#bfc9c1"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"section-gap": "64px", "margin-desktop": "40px", "container-max": "1200px", "margin-mobile": "16px", gutter: "24px", unit: "8px"}, fontFamily: {"headline-lg": ["Inter"], "body-md": ["Inter"], "label-sm": ["Inter"], "display-lg": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}]}}}};</script>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant p-unit z-40">
+<div class="px-4 py-6 mb-8">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">memor</h1>
+<p class="text-label-sm text-on-surface-variant tracking-wider uppercase">Restorative Clarity</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-secondary-container transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-body-md text-body-md">Mental Health Test</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-secondary-container transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-body-md text-body-md">Resources</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-secondary-container transition-all duration-200 rounded-xl group" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-1 border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary rounded-xl py-3 px-4 font-body-md text-body-md shadow-lg hover:opacity-90 transition-opacity mb-4">
+                Book Session
+            </button>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-secondary-container transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-secondary-container transition-all duration-200 rounded-xl" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-4 md:p-margin-desktop space-y-gutter overflow-x-hidden">
+<!-- Header -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Institutional Wellness Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time psychiatric sentiment and student risk distribution.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="pl-10 pr-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-secondary-container outline-none w-64" placeholder="Search students..." type="text">
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed border-2 border-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a senior college administrator with a warm, empathetic expression. The person is wearing a minimalist dark blazer over a sage green shirt, reflecting the forest calm color palette of the brand. The background is a soft-focus academic setting with clean architectural lines and soft morning sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOkwzbrnGlKSuMK5zWsjh70voAvt8vnGpQ77MicFZt46-JtcCAQtDYxketWhk9aC0qYyJDSl9JA3zsvRV9hZ5lbWi4r-qFCQm5TAbAoQM6X6I2Xsv-lnlbiG_85we3bOT4ibfE-c0qKPICc4nOayPj0QmKhrjvipxIlHnEEtR4nWGmxPkZ14xdq35rsFzRTQVxl362_3vBgf2bwzOn1duuyBWtj3vfLFf-8Naf6tOdxiJXeyKRroNDBJcj0pWOuBfXMxwXwvRFavZV">
+</div>
+</div>
+</header>
+<!-- Top Metric Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="glass-card p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-primary-fixed text-primary rounded-lg">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-label-sm text-primary font-bold">+12%</span>
+</div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Total Active Students</p>
+<h3 class="text-headline-lg font-bold">14,280</h3>
+</div>
+<div class="glass-card p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-secondary-fixed text-secondary rounded-lg">
+<span class="material-symbols-outlined">sentiment_satisfied</span>
+</div>
+<span class="text-label-sm text-primary font-bold">Good</span>
+</div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Campus Avg. Sentiment</p>
+<h3 class="text-headline-lg font-bold">72 / 100</h3>
+</div>
+<div class="glass-card p-6 rounded-xl shadow-sm border-l-4 hover:shadow-md transition-shadow border-outline">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-error-container text-error rounded-lg">
+<span class="material-symbols-outlined">priority_high</span>
+</div>
+<span class="text-label-sm text-error font-bold">Action Req.</span>
+</div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">High Risk Cases</p>
+<h3 class="text-headline-lg font-bold">84</h3>
+</div>
+<div class="glass-card p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-tertiary-fixed text-tertiary rounded-lg">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">This Week</span>
+</div>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Counselor Bookings</p>
+<h3 class="text-headline-lg font-bold">312</h3>
+</div>
+</div>
+<!-- Main Data Visualizations Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Anonymous Wellness Heatmap (College Map) -->
+<div class="lg:col-span-8 glass-card p-8 rounded-xl relative overflow-hidden h-[400px]">
+<div class="flex justify-between items-center mb-6 relative z-10">
+<div>
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Campus Wellness Heatmap</h4>
+<p class="text-body-md text-on-surface-variant">Live mood density by campus zone (Anonymous Data)</p>
+</div>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 text-label-sm"><div class="w-3 h-3 bg-primary rounded-full"></div> Calm</span>
+<span class="flex items-center gap-1 text-label-sm"><div class="w-3 h-3 bg-error rounded-full"></div> High Stress</span>
+</div>
+</div>
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full opacity-40 bg-cover bg-center" data-alt="A highly detailed architectural site plan of a large university campus, rendered in a minimalist line-art style with soft sage and forest green accents. The map shows academic buildings, residential halls, and green spaces. Glowing circular heat map overlays in soft teal and warm amber indicate different activity levels, maintaining a clean, professional, and supportive aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZ2rWM8RM5h7FTUCk5QGZ6VxkzrDnGswX2CdIM9JgM3Mw6Nc6IXf22m851BjfxpVi3GoCls6EdaWVeLETUf17dcD_l0hroolb0dHpoaoF7L5p0dIMpAkKvQ87GE9df4Uz6gx5HKG7YCgPUgefARWTlp47EQVkn_WC22tvmvHSlFABG_RAf7FyRsYoHdtIqDhzyLG8z_d4heF6aGd90vcPDWaRltP35GEGgZm9KkCaEa4BOZfFlUH_9pSLs5FX48i8Yr8qpv7Q_YZSe')"></div>
+</div>
+<!-- Overlay Markers for interactivity demonstration -->
+<div class="absolute top-1/2 left-1/3 p-3 glass-card rounded-lg shadow-xl animate-pulse">
+<p class="text-label-sm font-bold">Library Commons</p>
+<p class="text-[10px]">Peak Stress: Final Exams</p>
+</div>
+</div>
+<!-- Risk Distribution (Pie Chart) -->
+<div class="lg:col-span-4 glass-card p-8 rounded-xl flex flex-col items-center justify-center text-center">
+<h4 class="font-headline-lg text-headline-lg text-on-surface mb-2">Risk Index</h4>
+<p class="text-body-md text-on-surface-variant mb-6">Current campus-wide distribution</p>
+<div class="relative w-48 h-48 mb-6">
+<svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#eaf5ff" stroke-width="4"></circle>
+<!-- High Risk - Red -->
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#e57373" stroke-dasharray="10 90" stroke-dashoffset="0" stroke-width="4"></circle>
+<!-- Med Risk - Amber -->
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#356668" stroke-dasharray="30 70" stroke-dashoffset="-10" stroke-width="4"></circle>
+<!-- Low Risk - Green -->
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#2d6a4f" stroke-dasharray="60 40" stroke-dashoffset="-40" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-display-lg font-bold text-primary">84%</span>
+<span class="text-label-sm">Safe</span>
+</div>
+</div>
+<div class="w-full space-y-2">
+<div class="flex justify-between items-center px-2">
+<span class="flex items-center gap-2 text-label-sm"><div class="w-2 h-2 rounded-full bg-error" style="background-color: rgb(229, 115, 115);"></div> High Risk</span>
+<span class="text-label-sm font-bold">8.4%</span>
+</div>
+<div class="flex justify-between items-center px-2">
+<span class="flex items-center gap-2 text-label-sm"><div class="w-2 h-2 rounded-full bg-secondary"></div> Elevated</span>
+<span class="text-label-sm font-bold">24.2%</span>
+</div>
+<div class="flex justify-between items-center px-2">
+<span class="flex items-center gap-2 text-label-sm"><div class="w-2 h-2 rounded-full bg-primary"></div> Stable</span>
+<span class="text-label-sm font-bold">67.4%</span>
+</div>
+</div>
+</div>
+<!-- Students Needing Attention (Priority List) -->
+<div class="lg:col-span-5 glass-card rounded-xl flex flex-col h-[500px]">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Priority Attention</h4>
+<button class="text-primary font-bold text-label-sm flex items-center gap-1">View All <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3">
+<!-- Student Row -->
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between group hover:border-primary transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center font-bold">JD</div>
+<div>
+<h5 class="font-bold text-on-surface">Anonymous #1284</h5>
+<p class="text-label-sm text-on-surface-variant">Score Decline: -40% this week</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-error-container text-error text-[10px] px-2 py-1 rounded-full font-bold uppercase" style="background-color: rgb(255, 235, 238); color: rgb(198, 40, 40);">Critical</span>
+<p class="text-label-sm text-on-surface-variant mt-1">Engineering</p>
+</div>
+</div>
+<!-- Student Row -->
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between group hover:border-primary transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-bold">MS</div>
+<div>
+<h5 class="font-bold text-on-surface">Anonymous #9401</h5>
+<p class="text-label-sm text-on-surface-variant">Low Engagement: 12 days</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-secondary-container text-secondary text-[10px] px-2 py-1 rounded-full font-bold uppercase">Moderate</span>
+<p class="text-label-sm text-on-surface-variant mt-1">Arts &amp; Design</p>
+</div>
+</div>
+<!-- Student Row -->
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between group hover:border-primary transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-bold">RK</div>
+<div>
+<h5 class="font-bold text-on-surface">Anonymous #0042</h5>
+<p class="text-label-sm text-on-surface-variant">Negative Sentiment Spike</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-secondary-container text-secondary text-[10px] px-2 py-1 rounded-full font-bold uppercase">Moderate</span>
+<p class="text-label-sm text-on-surface-variant mt-1">Law</p>
+</div>
+</div>
+<!-- Student Row -->
+<div class="p-4 rounded-xl bg-surface-container-lowest border border-outline-variant flex items-center justify-between group hover:border-primary transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center font-bold">AW</div>
+<div>
+<h5 class="font-bold text-on-surface">Anonymous #5512</h5>
+<p class="text-label-sm text-on-surface-variant">Urgent: Self-Reported</p>
+</div>
+</div>
+<div class="text-right">
+<span class="bg-error-container text-error text-[10px] px-2 py-1 rounded-full font-bold uppercase" style="background-color: rgb(255, 235, 238); color: rgb(198, 40, 40);">Critical</span>
+<p class="text-label-sm text-on-surface-variant mt-1">Medicine</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Department Analytics (Bar Chart Style) -->
+<div class="lg:col-span-7 glass-card p-8 rounded-xl flex flex-col h-[500px]" style="transform: translateY(0px); transition: 0.3s;">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Departmental Breakdown</h4>
+<p class="text-body-md text-on-surface-variant">Stress vs. Wellness by faculty</p>
+</div>
+<select class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 text-label-sm outline-none">
+<option>Last 30 Days</option>
+<option>Current Semester</option>
+</select>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<!-- Engineering -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm font-bold">
+<span class="">Engineering &amp; Tech</span>
+<span class="text-error" style="color: rgb(198, 40, 40);">High Stress (78%)</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-error" style="background-color: rgb(229, 115, 115); width: inherit;"></div>
+<div class="h-full bg-primary-fixed" style="width: 22%"></div>
+</div>
+</div>
+<!-- Arts -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm font-bold">
+<span class="">Arts &amp; Humanities</span>
+<span class="text-primary">Calm (62%)</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-error" style="background-color: rgb(229, 115, 115); width: inherit;"></div>
+<div class="h-full bg-primary-fixed" style="width: 62%"></div>
+</div>
+</div>
+<!-- Medicine -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm font-bold">
+<span class="">Medicine</span>
+<span class="text-error" style="color: rgb(198, 40, 40);">High Stress (84%)</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-error" style="background-color: rgb(229, 115, 115); width: inherit;"></div>
+<div class="h-full bg-primary-fixed" style="width: 16%"></div>
+</div>
+</div>
+<!-- Business -->
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm font-bold">
+<span class="">Business School</span>
+<span class="text-secondary">Moderate (50%)</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-error" style="background-color: rgb(229, 115, 115); width: inherit;"></div>
+<div class="h-full bg-primary-fixed" style="width: 50%"></div>
+</div>
+</div>
+<div class="flex gap-4 mt-6">
+<div class="flex items-center gap-2 text-label-sm">
+<div class="w-3 h-3 bg-error rounded-sm" style="background-color: #e57373;"></div> Stress Index
+                        </div>
+<div class="flex items-center gap-2 text-label-sm">
+<div class="w-3 h-3 bg-primary-fixed rounded-sm"></div> Wellness Index
+                        </div>
+</div>
+</div>
+</div>
+<!-- Weekly Appointment Stats (Area Chart Pattern) -->
+<div class="lg:col-span-12 glass-card p-8 rounded-xl" style="transform: translateY(0px); transition: 0.3s;">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Counseling Capacity</h4>
+<p class="text-body-md text-on-surface-variant">Weekly appointment volume vs. Available Slots</p>
+</div>
+<div class="p-1 bg-surface-container-high rounded-lg flex">
+<button class="px-4 py-1 text-label-sm font-bold rounded-md bg-surface-container-lowest shadow-sm">Daily</button>
+<button class="px-4 py-1 text-label-sm font-medium">Weekly</button>
+</div>
+</div>
+<div class="h-[250px] w-full flex items-end gap-2 px-2 border-b border-outline-variant relative">
+<!-- Graph Placeholder Simulation -->
+<div class="flex-1 h-full flex items-end gap-1 group relative">
+<div class="w-full bg-primary-container opacity-40 rounded-t-lg transition-all" style="height: 60%"></div>
+<div class="absolute inset-x-0 bottom-0 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-on-primary p-2 rounded mb-20 z-20">
+<span class="text-xs font-bold">42 Appts</span>
+<span class="text-[8px] uppercase">Mon</span>
+</div>
+</div>
+<div class="flex-1 h-full flex items-end gap-1 group relative">
+<div class="w-full bg-primary-container opacity-50 rounded-t-lg transition-all" style="height: 75%"></div>
+<div class="absolute inset-x-0 bottom-0 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-on-primary p-2 rounded mb-24 z-20">
+<span class="text-xs font-bold">58 Appts</span>
+<span class="text-[8px] uppercase">Tue</span>
+</div>
+</div>
+<div class="flex-1 h-full flex items-end gap-1 group relative">
+<div class="w-full bg-primary-container opacity-60 rounded-t-lg transition-all" style="height: 90%"></div>
+<div class="absolute inset-x-0 bottom-0 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-on-primary p-2 rounded mb-28 z-20">
+<span class="text-xs font-bold">65 Appts</span>
+<span class="text-[8px] uppercase">Wed</span>
+</div>
+</div>
+<div class="flex-1 h-full flex items-end gap-1 group relative">
+<div class="w-full bg-primary rounded-t-lg transition-all" style="height: 100%"></div>
+<div class="absolute inset-x-0 bottom-0 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-on-primary p-2 rounded mb-32 z-20">
+<span class="text-xs font-bold">82 Appts</span>
+<span class="text-[8px] uppercase">Thu</span>
+</div>
+</div>
+<div class="flex-1 h-full flex items-end gap-1 group relative">
+<div class="w-full bg-primary-container opacity-70 rounded-t-lg transition-all" style="height: 80%"></div>
+<div class="absolute inset-x-0 bottom-0 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-on-primary p-2 rounded mb-24 z-20">
+<span class="text-xs font-bold">60 Appts</span>
+<span class="text-[8px] uppercase">Fri</span>
+</div>
+</div>
+<div class="flex-1 h-full flex items-end gap-1 group relative">
+<div class="w-full bg-primary-container opacity-30 rounded-t-lg transition-all" style="height: 30%"></div>
+<div class="absolute inset-x-0 bottom-0 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-on-primary p-2 rounded mb-12 z-20">
+<span class="text-xs font-bold">12 Appts</span>
+<span class="text-[8px] uppercase">Sat</span>
+</div>
+</div>
+<div class="flex-1 h-full flex items-end gap-1 group relative">
+<div class="w-full bg-primary-container opacity-20 rounded-t-lg transition-all" style="height: 15%"></div>
+<div class="absolute inset-x-0 bottom-0 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-on-primary p-2 rounded mb-8 z-20">
+<span class="text-xs font-bold">5 Appts</span>
+<span class="text-[8px] uppercase">Sun</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-label-sm text-on-surface-variant px-4">
+<span class="">Monday</span>
+<span class="">Tuesday</span>
+<span class="">Wednesday</span>
+<span class="">Thursday</span>
+<span class="">Friday</span>
+<span class="">Saturday</span>
+<span class="">Sunday</span>
+</div>
+</div>
+</div>
+<!-- Footer Shell -->
+<footer class="w-full py-section-gap border-t border-outline-variant mt-12 max-w-container-max mx-auto px-4 md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 memor Mental Health. All rights reserved. Confidentiality Guaranteed.</p>
+<div class="flex gap-6">
+<a class="text-label-sm text-on-surface-variant hover:text-secondary transition-opacity" href="#">Privacy Policy</a>
+<a class="text-label-sm text-on-surface-variant hover:text-secondary transition-opacity" href="#">Counseling Services</a>
+<a class="text-label-sm text-error font-bold hover:underline transition-opacity" href="#">Emergency Contacts</a>
+</div>
+</footer>
+</main>
+<!-- Mobile Bottom Navigation (only shown on mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container border-t border-outline-variant h-16 flex items-center justify-around px-4 z-50">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px]">Analytics</span>
+</button>
+<button class="w-12 h-12 bg-primary text-on-primary rounded-full -mt-10 shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-[10px]">Tests</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for the heat-map markers
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+
+
+</body></html>

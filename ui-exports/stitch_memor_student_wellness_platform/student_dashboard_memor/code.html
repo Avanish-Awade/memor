@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>memor | Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-bright": "#f6faff", "inverse-primary": "#a1cceb", "on-background": "#001e2e", primary: "#1e4c66", "on-tertiary-fixed-variant": "#404940", outline: "#707973", "on-error-container": "#93000a", secondary: "#356668", "surface-container": "#dff0ff", "on-secondary-fixed": "#002021", "tertiary-container": "#586158", "secondary-fixed": "#b9ecee", "on-primary-fixed-variant": "#1d4b65", "on-error": "#ffffff", "primary-fixed": "#c7e7ff", "primary-container": "#39647f", "surface-container-highest": "#c7e7ff", "on-secondary-fixed-variant": "#1a4e50", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#9ecfd1", "inverse-surface": "#00344c", surface: "#f6faff", "surface-container-low": "#eaf5ff", error: "#ba1a1a", background: "#f6faff", "tertiary-fixed-dim": "#c0c9be", "tertiary-fixed": "#dce5d9", "inverse-on-surface": "#e5f2ff", "on-primary-container": "#b4dfff", "on-tertiary-fixed": "#161d16", "on-secondary": "#ffffff", tertiary: "#414941", "primary-fixed-dim": "#a1cceb", "on-primary-fixed": "#001e2e", "surface-variant": "#c7e7ff", "on-secondary-container": "#3c6c6e", "surface-tint": "#38637e", "surface-container-high": "#d3ebff", "on-tertiary": "#ffffff", "secondary-container": "#b9ecee", "on-tertiary-container": "#d3dcd0", "error-container": "#ffdad6", "surface-dim": "#b5dfff", "on-surface": "#001e2e", "on-primary": "#ffffff", "on-surface-variant": "#404943", "outline-variant": "#bfc9c1"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"section-gap": "64px", "margin-desktop": "40px", "container-max": "1200px", "margin-mobile": "16px", gutter: "24px", unit: "8px"}, fontFamily: {"headline-lg": ["Inter", "sans-serif"], "body-md": ["Inter", "sans-serif"], "label-sm": ["Inter", "sans-serif"], "display-lg": ["Inter", "sans-serif"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}]}}}};</script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #0f5238;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 0 10px rgba(15, 82, 56, 0.2);
+        }
+        .radial-progress {
+            --value: 78;
+            background: radial-gradient(closest-side, white 80%, transparent 0 100%),
+                        conic-gradient(#0f5238 calc(var(--value) * 1%), #eaf5ff 0);
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface">
+<!-- App Header Banner -->
+<div class="sticky top-0 z-[60] bg-primary text-on-primary px-margin-desktop py-3 flex justify-between items-center shadow-md">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-primary">smartphone</span>
+<p class="font-label-sm text-label-sm">Experience restoration on the go with our Juno app integration.</p>
+</div>
+<button class="bg-primary-fixed text-on-primary-fixed px-4 py-1.5 rounded-full font-label-sm text-label-sm hover:opacity-90 transition-all">
+            Open in Juno App
+        </button>
+</div>
+<div class="flex min-h-screen">
+<!-- SideNavBar (from JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col p-unit z-50">
+<div class="px-4 py-8">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">memor</h1>
+<p class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-widest mt-1">Restorative Clarity</p>
+</div>
+<nav class="flex-1 space-y-2 mt-4 px-2">
+<a class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-xl px-4 py-3" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-secondary-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-body-md text-body-md">Mental Health Test</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-secondary-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-body-md text-body-md">Resources</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-secondary-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</nav>
+<div class="border-t border-outline-variant pt-4 px-2 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:bg-secondary-container rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:bg-secondary-container rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 flex-1 p-margin-desktop bg-surface-bright">
+<!-- Dashboard Header -->
+<header class="flex justify-between items-center mb-10">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Welcome back, Alex</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Your restorative journey is 78% complete this week.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a college student smiling warmly, shot in high-key soft lighting. The background is a clean, minimal gradient of Forest Calm green and Sky Mist blue, aligning with the restorative clarity brand identity. The lighting is ethereal and supportive, creating a calm and inviting persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy60WtbTU9RWgXSN2AKjoyCcN_X91I-lDA89yR8AT7YmS_JTKpHGlK7h1Q2nnqDZJW8wK7mJOmvTRz098wNdZAu56I1pX_fvUygFeS3Cd2DYGH0ra91tuuwxhZYNpyF6cacBsD-y1e6jAl5tQfA4j9Sy-k8DE2JnonpW_0lwuDmQkLA5xU7weM52knRVza9by88wme33OsjKpmB0GdwWpd3fbf2LWRbm1QrURuBgZBrjJ2gs_Ztyfy7W5Fd34FahVELtb1IU6R_AtW"/>
+</div>
+</div>
+</header>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Wellness Score & Mood Trend -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-2 gap-gutter">
+<!-- Wellness Score Radial -->
+<div class="glass-card p-6 rounded-3xl shadow-sm flex flex-col items-center justify-center text-center" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-6">Wellness Score</h3>
+<div class="relative w-48 h-48 radial-progress rounded-full flex items-center justify-center shadow-inner">
+<div class="text-center z-10">
+<span class="font-display-lg text-display-lg text-primary">78</span>
+<p class="text-on-surface-variant font-label-sm text-label-sm">Excellent</p>
+</div>
+</div>
+<p class="mt-6 font-body-md text-body-md text-on-surface px-4 italic">"You're finding balance between studies and self-care."</p>
+</div>
+<!-- Mood Trend Line Chart -->
+<div class="glass-card p-6 rounded-3xl shadow-sm flex flex-col" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mood Trend</h3>
+<span class="text-primary font-label-sm text-label-sm bg-primary-fixed px-2 py-1 rounded-full">+12%</span>
+</div>
+<div class="flex-1 flex items-end gap-2 pb-2">
+<!-- Mock Sparkline -->
+<div class="flex-1 h-24 flex items-end justify-between px-2 gap-1">
+<div class="w-2 bg-primary-container opacity-40 rounded-t-full h-[40%]"></div>
+<div class="w-2 bg-primary-container opacity-50 rounded-t-full h-[60%]"></div>
+<div class="w-2 bg-primary-container opacity-60 rounded-t-full h-[55%]"></div>
+<div class="w-2 bg-primary-container opacity-80 rounded-t-full h-[85%]"></div>
+<div class="w-2 bg-primary rounded-t-full h-[100%]"></div>
+<div class="w-2 bg-primary rounded-t-full h-[90%]"></div>
+<div class="w-2 bg-primary rounded-t-full h-[95%]"></div>
+</div>
+</div>
+<div class="flex justify-between text-on-surface-variant font-label-sm text-label-sm mt-2">
+<span class="">Mon</span><span class="">Wed</span><span class="">Fri</span><span class="">Sun</span>
+</div>
+</div>
+</div>
+<!-- Daily Check-in Widget -->
+<div class="col-span-12 lg:col-span-4 glass-card p-6 rounded-3xl shadow-sm" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-6">Daily Check-in</h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<label class="font-body-md text-body-md text-on-surface">Stress Rating</label>
+<span class="font-body-md text-body-md text-primary font-bold" id="stress-val">4/10</span>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer custom-slider" max="10" min="1" oninput="document.getElementById('stress-val').innerText = this.value + '/10'" type="range" value="4"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-4 rounded-2xl flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary">water_drop</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Water</span>
+<span class="font-body-md text-body-md text-on-surface font-bold">1.2L / 2L</span>
+</div>
+<div class="bg-surface-container p-4 rounded-2xl flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary">bedtime</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sleep</span>
+<span class="font-body-md text-body-md text-on-surface font-bold">7.5h / 8h</span>
+</div>
+</div>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-xl hover:bg-secondary-fixed transition-colors">
+                            Log Morning Reflection
+                        </button>
+</div>
+</div>
+<!-- Trends & Goals -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Academic Trend Bar -->
+<div class="glass-card p-6 rounded-3xl shadow-sm" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-6">Academic Flow</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="flex-1 bg-surface-container-high h-6 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-10">85%</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Focus is up 5% from last week's midterm sessions.</p>
+</div>
+</div>
+<!-- Goals Checklist -->
+<div class="glass-card p-6 rounded-3xl shadow-sm" style="transform: translateY(0px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-4">Focus Goals</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface line-through opacity-60">Sleep 8 hours</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Drink 2L water</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">15 min meditation</span>
+</label>
+</div>
+</div>
+<!-- Interesting Facts Section -->
+<div class="relative overflow-hidden p-6 rounded-3xl shadow-sm bg-inverse-surface text-inverse-on-surface">
+<div class="relative z-10">
+<h3 class="font-label-sm text-label-sm opacity-70 uppercase mb-2">Did you know?</h3>
+<p class="font-body-md text-body-md leading-relaxed">Regular deep breathing can lower cortisol levels by 20% in just 5 minutes.</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-20 transform rotate-12">
+<span class="material-symbols-outlined text-[80px]">psychology_alt</span>
+</div>
+<!-- Background atmospheric animation -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+</div>
+</div>
+</div>
+<!-- Self-help Recommendations Grid -->
+<div class="col-span-12 space-y-6">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Curated for You</h3>
+<button class="text-primary font-label-sm text-label-sm hover:underline">View All Resources</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Recommendation Card 1 -->
+<div class="bg-surface-container-low rounded-3xl overflow-hidden group cursor-pointer hover:shadow-lg transition-all border border-outline-variant">
+<div class="h-40 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A serene, minimalist flat-lay of a wooden desk with a single green plant, a closed journal, and soft morning sunlight casting long shadows. The color palette features earthy tones of Forest Calm and warm beiges, creating a restorative and organized atmosphere typical of high-end mental wellness editorial design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXE4024tsPM1AW8OCNDMOzaSvdVuHsBVDiL18BBsfxab3vdsp8cYR9F-eRWjZm_kP7H3g6KV1H43iv0-YsWO5ufJLcuU823_0OvPv9YNOrIbTKpDrXtFAlRgC0xwEewWddSgrLQ4i1vr1Bd0uBsQolXdfcory2mcwWcD0CXGeV36fUIQBxsS4Dm8ZzvgNPBhiwXXUcwGz8lxCbEJ0pfg1doM_oKBivJsswCx-GtC96Y4dXtnFsDW5IpyrF0Dm9Vd07BCB2VchH9bAI"/>
+</div>
+<div class="p-5">
+<span class="font-label-sm text-label-sm text-primary uppercase">Article • 5 min read</span>
+<h4 class="font-body-md text-body-md font-bold text-on-surface mt-2 group-hover:text-primary transition-colors">Journaling for Exam Stress</h4>
+</div>
+</div>
+<!-- Recommendation Card 2 -->
+<div class="bg-surface-container-low rounded-3xl overflow-hidden group cursor-pointer hover:shadow-lg transition-all border border-outline-variant">
+<div class="h-40 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An abstract visualization of sound waves and floating circular droplets in Sky Mist blue and Forest Calm green. The image has a glassmorphic depth effect with soft blurs and ethereal light rays, representing a peaceful soundscape or meditation environment. The style is modern, corporate, and clean." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTWSeqbt0D-WDcGp4onFBIo6tSA-t92jxZROyNgmy55bZHEbNTwQcaqUQfmAd_q8Fmph2FzDUcweUzmDMwSPFSwuWtTcCWJfiw7tBgKIfBTIQ7VQLoRBugkH9qSkwX6-Gt9-V_CLxaIQIoCzpMxvZqbmnKVljp4SsIW6MC7bM74vxKHq0wHGQfDSlLv-gzcz4lrbmIczYRRNnsK6Qt1CnDD5GXbbK4OvI4MXL7oSZJkVD6WNpXV-TsyJMfYJ3Mt1S-On5Ebt31iVMv"/>
+</div>
+<div class="p-5">
+<span class="font-label-sm text-label-sm text-primary uppercase">Audio • 10 min</span>
+<h4 class="font-body-md text-body-md font-bold text-on-surface mt-2 group-hover:text-primary transition-colors">Ambient Focus Beats</h4>
+</div>
+</div>
+<!-- Recommendation Card 3 -->
+<div class="bg-surface-container-low rounded-3xl overflow-hidden group cursor-pointer hover:shadow-lg transition-all border border-outline-variant">
+<div class="h-40 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-resolution macro shot of fresh dew on a vibrant green leaf, symbolizing growth and renewal. The lighting is soft and natural, with a shallow depth of field that creates a creamy, restorative background. The image uses the Forest Calm and Parchment color palette of the memor brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLN_ipav_NpGjvfqhlVLrHmhK0QX5HInXHnW6-8Rbz58vkYAw_8A4HBytx7mBmWqEupTgDB6OwKoqekBtFSmnQZu9eOmQg369M3HHRWIWVMQi6ag13un8Gi1a21YVdK2OUIsvYaUkkMOuVxjJD9TKpibzm3B0mBEAZs8sM3IJUB_kJ0t4FN2LXmXkyDtXrygwDmZuDHh8BdZftM6qYZZW8PzDgqyUIzT1R1rQK2roL87YFLSP9mEJWJz82wfBAMh7_BTE3o_udq1Yy"/>
+</div>
+<div class="p-5">
+<span class="font-label-sm text-label-sm text-primary uppercase">Video • 3 min</span>
+<h4 class="font-body-md text-body-md font-bold text-on-surface mt-2 group-hover:text-primary transition-colors">3-Step Grounding Routine</h4>
+</div>
+</div>
+<!-- Recommendation Card 4 -->
+<div class="bg-surface-container-low rounded-3xl overflow-hidden group cursor-pointer hover:shadow-lg transition-all border border-outline-variant">
+<div class="h-40 overflow-hidden flex items-center justify-center bg-primary-container">
+<span class="material-symbols-outlined text-[60px] text-on-primary-container opacity-30">self_care</span>
+</div>
+<div class="p-5">
+<span class="font-label-sm text-label-sm text-primary uppercase">Workshop</span>
+<h4 class="font-body-md text-body-md font-bold text-on-surface mt-2 group-hover:text-primary transition-colors">Social Anxiety Workshop</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer (from JSON) -->
+<footer class="mt-section-gap pt-10 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-gutter pb-10">
+<div class="text-center md:text-left">
+<h4 class="font-headline-lg text-headline-lg font-bold text-primary mb-2">memor</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant max-w-sm">© 2024 memor Mental Health. All rights reserved. Confidentiality Guaranteed.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors" href="#">Counseling Services</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors" href="#">Emergency Contacts</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        // Smooth hover effect for dashboard cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Simulating some dynamic data
+        setTimeout(() => {
+            console.log('Dashboard data refreshed.');
+        }, 2000);
+    </script>
+</body></html>

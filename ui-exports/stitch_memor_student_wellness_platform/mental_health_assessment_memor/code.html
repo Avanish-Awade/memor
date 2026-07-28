@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>memor | Mental Health Assessment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-bright": "#f6faff", "inverse-primary": "#a1cceb", "on-background": "#001e2e", primary: "#1e4c66", "on-tertiary-fixed-variant": "#404940", outline: "#707973", "on-error-container": "#93000a", secondary: "#356668", "surface-container": "#dff0ff", "on-secondary-fixed": "#002021", "tertiary-container": "#586158", "secondary-fixed": "#b9ecee", "on-primary-fixed-variant": "#1d4b65", "on-error": "#ffffff", "primary-fixed": "#c7e7ff", "primary-container": "#39647f", "surface-container-highest": "#c7e7ff", "on-secondary-fixed-variant": "#1a4e50", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#9ecfd1", "inverse-surface": "#00344c", surface: "#f6faff", "surface-container-low": "#eaf5ff", error: "#ba1a1a", background: "#f6faff", "tertiary-fixed-dim": "#c0c9be", "tertiary-fixed": "#dce5d9", "inverse-on-surface": "#e5f2ff", "on-primary-container": "#b4dfff", "on-tertiary-fixed": "#161d16", "on-secondary": "#ffffff", tertiary: "#414941", "primary-fixed-dim": "#a1cceb", "on-primary-fixed": "#001e2e", "surface-variant": "#c7e7ff", "on-secondary-container": "#3c6c6e", "surface-tint": "#38637e", "surface-container-high": "#d3ebff", "on-tertiary": "#ffffff", "secondary-container": "#b9ecee", "on-tertiary-container": "#d3dcd0", "error-container": "#ffdad6", "surface-dim": "#b5dfff", "on-surface": "#001e2e", "on-primary": "#ffffff", "on-surface-variant": "#404943", "outline-variant": "#bfc9c1"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"section-gap": "64px", "margin-desktop": "40px", "container-max": "1200px", "margin-mobile": "16px", gutter: "24px", unit: "8px"}, fontFamily: {"headline-lg": ["Inter", "sans-serif"], "body-md": ["Inter", "sans-serif"], "label-sm": ["Inter", "sans-serif"], "display-lg": ["Inter", "sans-serif"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .step-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-out;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #b1f0ce;
+            border-radius: 4px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #0f5238;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar (Fixed Header) -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto shadow-sm bg-surface-bright">
+<div class="flex items-center gap-2">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">memor</span>
+</div>
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Mental Health Test</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Resources</a>
+</nav>
+<div class="flex gap-4">
+<button class="px-6 py-2 rounded-full font-label-sm text-label-sm bg-secondary-container text-on-secondary-container hover:opacity-90 transition-all">University Hub</button>
+<button class="px-6 py-2 rounded-full font-label-sm text-label-sm bg-primary text-on-primary hover:opacity-90 transition-all">Get Help</button>
+</div>
+</header>
+<main class="flex-grow flex items-center justify-center py-section-gap px-4">
+<div class="w-full max-w-2xl mx-auto">
+<!-- Progress Bar -->
+<div class="mb-12" id="progress-container">
+<div class="flex justify-between mb-4">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest" id="step-label">Step 1 of 5</span>
+<span class="font-label-sm text-label-sm text-primary font-bold" id="step-percent">20%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-500 ease-out" id="progress-bar" style="width: 20%;"></div>
+</div>
+</div>
+<!-- Assessment Content Canvas -->
+<div class="space-y-unit" id="assessment-canvas">
+<!-- Step 1: Consent & Privacy -->
+<div class="step-transition" id="step-1">
+<div class="glass-panel p-8 rounded-3xl border border-outline-variant shadow-sm space-y-6">
+<div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-4xl">shield_lock</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Consent &amp; Privacy Notice</h1>
+<p class="text-on-surface-variant leading-relaxed">
+                            Before we begin, your privacy is our absolute priority. This assessment is designed to help you understand your restorative clarity. All data is encrypted and remains confidential within the 'memor' clinical ecosystem. We do not share your results with your university or third parties without explicit consent.
+                        </p>
+<ul class="space-y-3">
+<li class="flex items-start gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span>End-to-end encrypted data transmission.</span>
+</li>
+<li class="flex items-start gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span>Anonymous scoring for research purposes.</span>
+</li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold hover:scale-[0.98] transition-transform" onclick="nextStep(2)">I Agree</button>
+</div>
+</div>
+<!-- Step 2: Confidentiality Agreement -->
+<div class="step-transition hidden opacity-0 translate-y-4" id="step-2">
+<div class="glass-panel p-8 rounded-3xl border border-outline-variant shadow-sm space-y-6 text-center">
+<div class="w-16 h-16 bg-secondary-container mx-auto rounded-full flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-4xl">verified_user</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Confidentiality Agreement</h1>
+<p class="text-on-surface-variant max-w-md mx-auto">
+                            I understand that this tool provides a preliminary screening and does not replace professional medical diagnosis. In case of immediate crisis, I will use the emergency contacts provided.
+                        </p>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold hover:scale-[0.98] transition-transform" onclick="nextStep(3)">I Understand</button>
+</div>
+</div>
+<!-- Step 3: Level 1 Assessment (Daily Metrics) -->
+<div class="step-transition hidden opacity-0 translate-y-4" id="step-3">
+<div class="glass-panel p-8 rounded-3xl border border-outline-variant shadow-sm space-y-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Daily Check-in</h2>
+<p class="text-on-surface-variant">How has your restorative balance been today?</p>
+</div>
+<div class="space-y-10">
+<!-- Metric 1: Assignments -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">assignment</span>
+                                        Pending Assignments
+                                    </label>
+<span class="text-primary font-bold">4 Tasks</span>
+</div>
+<input class="w-full" max="10" min="0" type="range" value="4"/>
+</div>
+<!-- Metric 2: Screen Time -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">smartphone</span>
+                                        Screen Time (Hours)
+                                    </label>
+<span class="text-primary font-bold">6 hrs</span>
+</div>
+<input class="w-full" max="24" min="0" type="range" value="6"/>
+</div>
+<!-- Metric 3: Water -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">water_drop</span>
+                                        Water Intake
+                                    </label>
+<span class="text-primary font-bold">5 Glasses</span>
+</div>
+<input class="w-full" max="15" min="0" type="range" value="5"/>
+</div>
+<!-- Metric 4: Stress Slider -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">psychology</span>
+                                        Current Stress Level
+                                    </label>
+<span class="text-primary font-bold" id="stress-val">7/10</span>
+</div>
+<input class="w-full" id="stress-slider" max="10" min="1" oninput="updateStress(this.value)" type="range" value="7"/>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold hover:scale-[0.98] transition-transform" onclick="nextStep(4)">Continue to Screening</button>
+</div>
+</div>
+<!-- Step 4: Level 2 Assessment (Deep Screening) -->
+<div class="step-transition hidden opacity-0 translate-y-4" id="step-4">
+<div class="glass-panel p-8 rounded-3xl border border-outline-variant shadow-sm space-y-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Screening</h2>
+<p class="text-on-surface-variant">Tell us a bit more about how you've been feeling lately.</p>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<button class="flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface hover:bg-surface-container-low transition-all" onclick="toggleSelect(this)">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">artist</span> Persistent Anxiety</span>
+<span class="material-symbols-outlined text-outline">add_circle</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface hover:bg-surface-container-low transition-all" onclick="toggleSelect(this)">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">bedtime</span> Academic Burnout</span>
+<span class="material-symbols-outlined text-outline">add_circle</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface hover:bg-surface-container-low transition-all" onclick="toggleSelect(this)">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">person_off</span> Feelings of Loneliness</span>
+<span class="material-symbols-outlined text-outline">add_circle</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-xl border border-outline-variant bg-surface hover:bg-surface-container-low transition-all" onclick="toggleSelect(this)">
+<span class="flex items-center gap-3"><span class="material-symbols-outlined">home</span> Homesickness</span>
+<span class="material-symbols-outlined text-outline">add_circle</span>
+</button>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold hover:scale-[0.98] transition-transform" onclick="nextStep(5)">Calculate Risk Profile</button>
+</div>
+</div>
+<!-- Step 5: Level 3 Advanced Assessment (Risk Classification) -->
+<div class="step-transition hidden opacity-0 translate-y-4" id="step-5">
+<div class="glass-panel p-8 rounded-3xl border border-outline-variant shadow-sm space-y-8 text-center" id="results-view">
+<div class="py-12 space-y-6" id="risk-loading">
+<div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div>
+<p class="font-bold text-primary">Classifying restorative risk profile...</p>
+</div>
+<div class="hidden space-y-6" id="risk-result">
+<div class="w-24 h-24 mx-auto bg-error-container text-error rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl">priority_high</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Priority Support Needed</h2>
+<p class="text-on-surface-variant max-w-sm mx-auto">
+                                Based on your high stress levels and screening responses, we recommend immediate support to prevent further burnout.
+                            </p>
+<div class="space-y-3 pt-4">
+<button class="w-full py-4 bg-error text-on-error rounded-xl font-bold hover:scale-[0.98] transition-transform flex items-center justify-center gap-2" id="get-help-btn">
+<span class="material-symbols-outlined">emergency_share</span>
+                                    Get Help Now
+                                </button>
+<button class="w-full py-4 bg-outline-variant text-on-surface-variant rounded-xl font-bold cursor-not-allowed opacity-50 flex items-center justify-center gap-2" disabled="" id="counselor-btn">
+<span class="material-symbols-outlined">calendar_month</span>
+                                    Book Counselor (Unavailable)
+                                </button>
+</div>
+<p class="text-label-sm font-label-sm text-outline uppercase">Your safety is our priority</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap border-t border-outline-variant bg-surface-bright">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="flex flex-col gap-2">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">memor</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 memor Mental Health. Confidentiality Guaranteed.</p>
+</div>
+<div class="flex gap-gutter">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Counseling Services</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all text-error font-bold" href="#">Emergency Contacts</a>
+</div>
+</div>
+</footer>
+<script>
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        function updateProgress(step) {
+            const percent = (step / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('step-label').textContent = `Step ${step} of ${totalSteps}`;
+            document.getElementById('step-percent').textContent = `${Math.round(percent)}%`;
+        }
+
+        function nextStep(step) {
+            const currentEl = document.getElementById(`step-${currentStep}`);
+            const nextEl = document.getElementById(`step-${step}`);
+
+            currentEl.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                currentEl.classList.add('hidden');
+                nextEl.classList.remove('hidden');
+                setTimeout(() => {
+                    nextEl.classList.remove('opacity-0', 'translate-y-4');
+                    currentStep = step;
+                    updateProgress(step);
+                    if (step === 5) {
+                        simulateResult();
+                    }
+                }, 50);
+            }, 300);
+        }
+
+        function updateStress(val) {
+            document.getElementById('stress-val').textContent = `${val}/10`;
+        }
+
+        function toggleSelect(btn) {
+            const icon = btn.querySelector('.material-symbols-outlined:last-child');
+            if (btn.classList.contains('bg-primary-container')) {
+                btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary');
+                icon.textContent = 'add_circle';
+                icon.classList.replace('text-on-primary-container', 'text-outline');
+            } else {
+                btn.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary');
+                icon.textContent = 'check_circle';
+                icon.classList.replace('text-outline', 'text-on-primary-container');
+            }
+        }
+
+        function simulateResult() {
+            setTimeout(() => {
+                document.getElementById('risk-loading').classList.add('hidden');
+                document.getElementById('risk-result').classList.remove('hidden');
+                
+                // Logic based on stress level 7/10
+                const stress = parseInt(document.getElementById('stress-slider').value);
+                if (stress >= 7) {
+                    document.getElementById('counselor-btn').classList.add('hidden');
+                    document.getElementById('get-help-btn').classList.remove('hidden');
+                } else {
+                    document.getElementById('counselor-btn').classList.remove('hidden', 'cursor-not-allowed', 'opacity-50', 'bg-outline-variant');
+                    document.getElementById('counselor-btn').classList.add('bg-primary', 'text-on-primary');
+                    document.getElementById('counselor-btn').disabled = false;
+                    document.getElementById('counselor-btn').innerHTML = '<span class="material-symbols-outlined">calendar_month</span> Book Counselor';
+                    document.getElementById('get-help-btn').classList.add('hidden');
+                }
+            }, 2000);
+        }
+    </script>
+</body></html>
