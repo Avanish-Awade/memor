@@ -51,18 +51,15 @@ export default async function SupportPlanPage({
               
               <div className="bg-surface-container-low border border-outline-variant/50 p-6 rounded-2xl max-w-sm mx-auto mb-8 text-left">
                 <p className="text-xs text-on-surface-variant uppercase tracking-wider font-semibold mb-3">Counselor Contact</p>
-                <a href="tel:+919876543210" className="flex items-center gap-2 text-sm text-secondary font-bold hover:underline mb-2">
-                  <span className="material-symbols-outlined">call</span> +91 98765 43210
-                </a>
-                <a href="mailto:counselor@weschool.edu" className="flex items-center gap-2 text-sm text-secondary font-bold hover:underline">
-                  <span className="material-symbols-outlined">mail</span> counselor@weschool.edu
-                </a>
+                <div className="flex flex-col gap-3">
+                  <a href="tel:+919876543210" className="flex items-center gap-3 text-sm text-secondary font-bold hover:underline bg-secondary/5 p-2 rounded-lg">
+                    <span className="material-symbols-outlined text-base">call</span> +91 98765 43210
+                  </a>
+                  <a href="mailto:counselor@weschool.edu" className="flex items-center gap-3 text-sm text-secondary font-bold hover:underline bg-secondary/5 p-2 rounded-lg">
+                    <span className="material-symbols-outlined text-base">mail</span> counselor@weschool.edu
+                  </a>
+                </div>
               </div>
-
-              <button className="w-full max-w-sm mx-auto py-4 bg-secondary text-on-secondary rounded-xl font-bold hover:scale-[0.98] transition-transform shadow-md flex items-center justify-center gap-2">
-                <span className="material-symbols-outlined">calendar_month</span>
-                Book Campus Counselor
-              </button>
             </div>
           )}
 
