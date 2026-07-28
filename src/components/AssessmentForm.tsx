@@ -20,7 +20,7 @@ export default function AssessmentForm({
   description: string;
   questions: Question[];
   type: string;
-  submitAction: (score: number) => Promise<void>;
+  submitAction: (totalScore: number, answers?: Record<string, number>) => Promise<void>;
 }) {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -40,7 +40,7 @@ export default function AssessmentForm({
   const handleSubmit = () => {
     const totalScore = Object.values(answers).reduce((a, b) => a + b, 0);
     startTransition(async () => {
-      await submitAction(totalScore);
+      await submitAction(totalScore, answers);
     });
   };
 

@@ -1,49 +1,6 @@
 import AssessmentForm from "@/components/AssessmentForm";
 import { submitTier3Assessment } from "@/app/actions/assessments";
-
-// Mock DASS-21 abbreviated questions for MVP
-const tier3Questions = [
-  {
-    id: "q1",
-    text: "Little interest or pleasure in doing things",
-    options: [
-      { label: "Not at all", score: 0 },
-      { label: "Several days", score: 1 },
-      { label: "More than half the days", score: 2 },
-      { label: "Nearly every day", score: 3 },
-    ],
-  },
-  {
-    id: "q2",
-    text: "Feeling down, depressed, or hopeless",
-    options: [
-      { label: "Not at all", score: 0 },
-      { label: "Several days", score: 1 },
-      { label: "More than half the days", score: 2 },
-      { label: "Nearly every day", score: 3 },
-    ],
-  },
-  {
-    id: "q3",
-    text: "Trouble falling or staying asleep, or sleeping too much",
-    options: [
-      { label: "Not at all", score: 0 },
-      { label: "Several days", score: 1 },
-      { label: "More than half the days", score: 2 },
-      { label: "Nearly every day", score: 3 },
-    ],
-  },
-  {
-    id: "q9",
-    text: "Thoughts that you would be better off dead, or of hurting yourself",
-    options: [
-      { label: "Not at all", score: 0 },
-      { label: "Several days", score: 1 },
-      { label: "More than half the days", score: 2 },
-      { label: "Nearly every day", score: 3 },
-    ],
-  }
-];
+import { DASS_21 } from "@/utils/questionnaires";
 
 export default function SpecificAssessmentPage() {
   return (
@@ -71,7 +28,7 @@ export default function SpecificAssessmentPage() {
         <AssessmentForm
           title="Clinical Screening"
           description="Based on your previous answers, we need a bit more detail to provide the right support. Over the last 2 weeks, how often have you been bothered by the following problems?"
-          questions={tier3Questions}
+          questions={DASS_21}
           type="TIER_3"
           submitAction={submitTier3Assessment}
         />

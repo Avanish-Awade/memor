@@ -1,8 +1,10 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-import MoodLogger from "./MoodLogger";
 import Link from "next/link";
+import DailyQuote from "@/components/DailyQuote";
+import PrivacyPopup from "@/components/PrivacyPopup";
+import MoodPopup from "@/components/MoodPopup";
 
 export default async function StudentDashboard() {
   const cookieStore = await cookies();
@@ -22,38 +24,30 @@ export default async function StudentDashboard() {
     .single();
 
   if (!student) {
-    // For demo purposes, if the mock student doesn't exist yet, we create them automatically
-    // to prevent an infinite redirect loop back to login.
-    const MOCK_STUDENT_ID = "00000000-0000-0000-0000-000000000001";
-
-    if (studentId === MOCK_STUDENT_ID) {
-      const { data: newStudent, error: insertError } = await supabase
-        .from("students")
-        .insert({
-          id: MOCK_STUDENT_ID,
-          name: "Test Student",
-          major: "Computer Science",
-          juno_id: "juno-999",
-          needs_assessment: false,
-        })
-        .select("*")
-        .single();
-
-      if (!insertError && newStudent) {
-        student = newStudent;
-      }
-    }
-
-    if (!student) {
-      redirect("/login");
-    }
+    redirect("/login"); // For Phase 2, mock students are generated via seed.sql
   }
 
   // If the engine flagged them, show the modal overlay
   const showAssessmentModal = student.needs_assessment === true;
 
+  // Check if a mood was logged today
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const { data: todaysMood } = await supabase
+    .from("daily_moods")
+    .select("id")
+    .eq("student_id", studentId)
+    .gte("created_at", today.toISOString())
+    .limit(1)
+    .single();
+
+  const hasLoggedMoodToday = !!todaysMood;
+
   return (
-    <div className="flex min-h-screen bg-surface-bright text-on-surface">
+    <div className="flex min-h-screen bg-surface-bright text-on-surface relative">
+      <PrivacyPopup />
+      <MoodPopup studentId={studentId} hasLoggedToday={hasLoggedMoodToday} />
+
       {/* SideNavBar */}
       <aside className="w-64 fixed left-0 top-0 h-screen bg-surface-container-low border-r border-outline-variant flex flex-col p-2 z-50">
         <div className="px-4 py-8">
@@ -67,12 +61,20 @@ export default async function StudentDashboard() {
             <span className="material-symbols-outlined">dashboard</span>
             <span className="font-medium">Dashboard</span>
           </Link>
+          <Link href="/privacy-policy" className="flex items-center gap-3 hover:bg-surface-container text-on-surface-variant rounded-xl px-4 py-3 mt-auto mb-2">
+            <span className="material-symbols-outlined">shield</span>
+            <span className="font-medium text-sm">Privacy</span>
+          </Link>
+          <Link href="/login" className="flex items-center gap-3 hover:bg-surface-container text-on-surface-variant rounded-xl px-4 py-3 mt-auto mb-2">
+            <span className="material-symbols-outlined">logout</span>
+            <span className="font-medium text-sm">Switch Account</span>
+          </Link>
         </nav>
       </aside>
 
       {/* Main Content */}
       <main className="ml-64 flex-1 p-10">
-        <header className="flex justify-between items-center mb-10">
+        <header className="flex justify-between items-center mb-6">
           <div>
             <h2 className="text-3xl font-bold text-on-surface">Welcome back, {student.name}</h2>
             <div className="flex items-center gap-2 mt-2">
@@ -80,14 +82,16 @@ export default async function StudentDashboard() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
               </span>
-              <p className="text-on-surface-variant text-sm">Juno LMS Sync: Active</p>
+              <p className="text-on-surface-variant text-sm">Juno LMS Sync: Active ({student.major})</p>
             </div>
           </div>
         </header>
 
+        <DailyQuote />
+
         <div className="grid grid-cols-12 gap-6">
           {/* Mood Trend & Wellness (Mocked static for UI) */}
-          <div className="col-span-12 lg:col-span-8 glass-card p-6 rounded-3xl shadow-sm border border-outline-variant/30">
+          <div className="col-span-12 glass-card p-6 rounded-3xl shadow-sm border border-outline-variant/30">
             <h3 className="text-sm font-semibold text-on-surface-variant uppercase mb-6">Weekly Mood Trend</h3>
             <div className="h-48 flex items-end justify-between px-2 gap-2">
               {/* Just visual bars for the demo */}
@@ -95,11 +99,6 @@ export default async function StudentDashboard() {
                 <div key={i} className="w-full bg-primary-container rounded-t-lg opacity-80 transition-all hover:opacity-100" style={{ height: `${h}%` }}></div>
               ))}
             </div>
-          </div>
-
-          {/* Daily Check-in Widget (Interactive) */}
-          <div className="col-span-12 lg:col-span-4 glass-card p-6 rounded-3xl shadow-sm border border-outline-variant/30">
-            <MoodLogger studentId={studentId} />
           </div>
         </div>
       </main>
@@ -113,7 +112,7 @@ export default async function StudentDashboard() {
             </div>
             <h3 className="text-2xl font-bold text-on-surface mb-4">Let's check in.</h3>
             <p className="text-on-surface-variant mb-8">
-              We noticed your attendance dipped this week in Juno, and you've been feeling down. Take a 2-minute check-in?
+              We noticed a dip in your metrics this week, and you've been feeling down. Let's take a 2-minute check-in.
             </p>
             <Link
               href="/assessment-general"
