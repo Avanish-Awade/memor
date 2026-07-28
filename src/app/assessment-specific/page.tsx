@@ -14,7 +14,7 @@ export default function SpecificAssessmentPage() {
             <div className="bg-primary-container/10 border border-primary-container text-on-surface-variant p-4 rounded-xl text-sm flex gap-3 items-start">
                 <span className="material-symbols-outlined text-primary">info</span>
                 <p>
-                    <strong>Confidentiality Notice:</strong> This tool provides a preliminary screening. 
+                    <strong>Confidentiality Notice:</strong> This tool provides a preliminary screening and <strong>does not provide a medical or psychiatric diagnosis</strong>. 
                     If you indicate you are in immediate crisis or at risk of harm, our system may alert 
                     a campus counselor to ensure your safety.
                 </p>

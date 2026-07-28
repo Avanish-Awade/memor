@@ -73,7 +73,11 @@ export default async function StudentDashboard() {
             <span className="material-symbols-outlined">shield</span>
             <span className="font-medium text-sm">Privacy</span>
           </Link>
-          <Link href="/login" className="flex items-center gap-3 hover:bg-surface-container text-on-surface-variant rounded-xl px-4 py-3 mt-auto mb-2">
+          <Link href="/faq" className="flex items-center gap-3 hover:bg-surface-container text-on-surface-variant rounded-xl px-4 py-3 mb-2">
+            <span className="material-symbols-outlined">help</span>
+            <span className="font-medium text-sm">FAQ</span>
+          </Link>
+          <Link href="/login" className="flex items-center gap-3 hover:bg-surface-container text-on-surface-variant rounded-xl px-4 py-3 mb-2">
             <span className="material-symbols-outlined">logout</span>
             <span className="font-medium text-sm">Switch Account</span>
           </Link>
@@ -89,6 +93,10 @@ export default async function StudentDashboard() {
         <Link href="/privacy-policy" className="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors">
           <span className="material-symbols-outlined">shield</span>
           <span className="text-[10px] font-medium mt-1">Privacy</span>
+        </Link>
+        <Link href="/faq" className="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors">
+          <span className="material-symbols-outlined">help</span>
+          <span className="text-[10px] font-medium mt-1">FAQ</span>
         </Link>
         <Link href="/login" className="flex flex-col items-center text-on-surface-variant hover:text-primary transition-colors">
           <span className="material-symbols-outlined">logout</span>
