@@ -5,6 +5,10 @@ import Link from "next/link";
 import DailyQuote from "@/components/DailyQuote";
 import PrivacyPopup from "@/components/PrivacyPopup";
 import MoodPopup from "@/components/MoodPopup";
+import GuidedTour from "@/components/GuidedTour";
+import WellnessSections from "@/components/WellnessSections";
+import RechartsMoodTrend from "@/components/RechartsMoodTrend";
+import { decrypt } from "@/utils/crypto";
 
 export default async function StudentDashboard() {
   const cookieStore = await cookies();
@@ -24,8 +28,11 @@ export default async function StudentDashboard() {
     .single();
 
   if (!student) {
-    redirect("/login"); // For Phase 2, mock students are generated via seed.sql
+    redirect("/login"); 
   }
+
+  // Decrypt name
+  const decryptedName = decrypt(student.name);
 
   // If the engine flagged them, show the modal overlay
   const showAssessmentModal = student.needs_assessment === true;
@@ -47,6 +54,7 @@ export default async function StudentDashboard() {
     <div className="flex min-h-screen bg-surface-bright text-on-surface relative">
       <PrivacyPopup />
       <MoodPopup studentId={studentId} hasLoggedToday={hasLoggedMoodToday} />
+      <GuidedTour />
 
       {/* SideNavBar */}
       <aside className="w-64 fixed left-0 top-0 h-screen bg-surface-container-low border-r border-outline-variant flex flex-col p-2 z-50">
@@ -76,30 +84,22 @@ export default async function StudentDashboard() {
       <main className="ml-64 flex-1 p-10">
         <header className="flex justify-between items-center mb-6">
           <div>
-            <h2 className="text-3xl font-bold text-on-surface">Welcome back, {student.name}</h2>
+            <h2 className="text-3xl font-bold text-on-surface">Welcome back, {decryptedName}</h2>
             <div className="flex items-center gap-2 mt-2">
               <span className="flex h-3 w-3 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
               </span>
-              <p className="text-on-surface-variant text-sm">Juno LMS Sync: Active ({student.major})</p>
+              <p className="text-on-surface-variant text-sm">Juno LMS Sync: Active</p>
             </div>
           </div>
         </header>
 
         <DailyQuote />
 
-        <div className="grid grid-cols-12 gap-6">
-          {/* Mood Trend & Wellness (Mocked static for UI) */}
-          <div className="col-span-12 glass-card p-6 rounded-3xl shadow-sm border border-outline-variant/30">
-            <h3 className="text-sm font-semibold text-on-surface-variant uppercase mb-6">Weekly Mood Trend</h3>
-            <div className="h-48 flex items-end justify-between px-2 gap-2">
-              {/* Just visual bars for the demo */}
-              {[40, 60, 30, 20, 80, 90, 70].map((h, i) => (
-                <div key={i} className="w-full bg-primary-container rounded-t-lg opacity-80 transition-all hover:opacity-100" style={{ height: `${h}%` }}></div>
-              ))}
-            </div>
-          </div>
+        <div className="grid grid-cols-12 gap-6 mt-8">
+          <WellnessSections />
+          <RechartsMoodTrend />
         </div>
       </main>
 

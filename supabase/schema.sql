@@ -5,8 +5,8 @@
 -- that will tell your frontend to pop up the clinical questionnaire modal.
 CREATE TABLE students (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    name TEXT NOT NULL,
-    major TEXT,
+    name TEXT NOT NULL, -- Encrypted at application layer
+    phone_number TEXT, -- Encrypted at application layer
     juno_id TEXT UNIQUE NOT NULL, -- Simulates the link to the LMS
     needs_assessment BOOLEAN DEFAULT false, -- The Trigger State
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()

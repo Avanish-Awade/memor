@@ -1,6 +1,6 @@
 import { createClient } from "@/utils/supabase/server";
-import { resetTriageState, triggerJunoDrop } from "./actions";
-import DailyQuote from "@/components/DailyQuote";
+import { resetTriageState } from "./actions";
+import { decrypt } from "@/utils/crypto";
 
 export default async function AdminDashboard() {
   const supabase = await createClient();
@@ -10,134 +10,112 @@ export default async function AdminDashboard() {
     .select(`
       id,
       name,
-      major,
+      phone_number,
       needs_assessment,
-      juno_metrics ( attendance_percentage, academic_score ),
       assessments ( severity_tier, questionnaire_type, total_score )
     `)
     .order("created_at", { ascending: false });
 
-  // Compute stats for charts
-  const majorStats = students?.reduce((acc: any, curr) => {
-    const major = curr.major;
-    const hasSevere = curr.assessments?.some((a: any) => a.severity_tier === "Severe");
-    const hasModerate = curr.assessments?.some((a: any) => a.severity_tier === "Moderate");
-    
-    if (!acc[major]) {
-      acc[major] = { major, Safe: 0, Moderate: 0, Severe: 0 };
-    }
-    
-    if (hasSevere) acc[major].Severe++;
-    else if (hasModerate) acc[major].Moderate++;
-    else acc[major].Safe++;
-    
-    return acc;
-  }, {}) || {};
-
-  const chartData = Object.values(majorStats);
+  // Filter ONLY severe students
+  const severeStudents = students?.filter((student) => {
+    const assessments = Array.isArray(student.assessments) ? student.assessments : [];
+    return assessments.some(a => a.severity_tier === "Severe");
+  }) || [];
 
   return (
     <div className="flex min-h-screen bg-surface-bright text-on-surface relative">
       <aside className="w-64 fixed left-0 top-0 h-screen bg-inverse-surface text-inverse-on-surface border-r border-outline/20 flex flex-col p-2 z-50">
         <div className="px-4 py-8">
-          <h1 className="text-3xl font-bold tracking-tight">memor</h1>
-          <p className="text-xs uppercase tracking-widest mt-1 opacity-70">Counselor Portal</p>
+          <h1 className="text-3xl font-bold tracking-tight text-error">memor</h1>
+          <p className="text-xs uppercase tracking-widest mt-1 opacity-70 text-error-container">Critical Alert Portal</p>
         </div>
         <nav className="flex-1 space-y-2 mt-4 px-2">
-          <div className="flex items-center gap-3 bg-white/10 rounded-xl px-4 py-3">
-            <span className="material-symbols-outlined">analytics</span>
-            <span className="font-medium">Risk Heatmap</span>
+          <div className="flex items-center gap-3 bg-error/20 text-error rounded-xl px-4 py-3 border border-error/50">
+            <span className="material-symbols-outlined">warning</span>
+            <span className="font-bold">Active Alerts ({severeStudents.length})</span>
           </div>
         </nav>
       </aside>
 
-      <main className="ml-64 flex-1 p-10">
-        <header className="flex justify-between items-center mb-6">
+      <main className="ml-64 flex-1 p-10 bg-error-container/5">
+        <header className="flex justify-between items-center mb-8 border-b border-error/20 pb-6">
           <div>
-            <h2 className="text-3xl font-bold text-on-surface">Campus Risk Overview</h2>
-            <p className="text-on-surface-variant text-sm mt-1">Real-time triage from Juno LMS and self-reports.</p>
+            <h2 className="text-3xl font-bold text-error flex items-center gap-3">
+              <span className="material-symbols-outlined text-4xl animate-pulse">emergency</span>
+              Immediate Action Required
+            </h2>
+            <p className="text-on-surface-variant text-sm mt-2 max-w-2xl">
+              The following students have triggered a SEVERE risk alert on their recent clinical check-in. Please contact them immediately. To protect student privacy, only critical alerts are shown, and all general analytics have been disabled.
+            </p>
           </div>
         </header>
 
-        <DailyQuote />
-
         <div className="grid grid-cols-1 gap-8">
-          <div className="bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant p-6">
-            <h3 className="font-bold text-lg mb-6">Mental Health Severity by Program</h3>
-            <div className="w-full h-[300px] flex items-end gap-6 border-b border-outline-variant/30 pb-4 px-4 relative">
-              {chartData.length === 0 && <p className="text-on-surface-variant m-auto">No data available. Run the seed script.</p>}
-              {chartData.map((d: any, idx) => {
-                const total = d.Safe + d.Moderate + d.Severe;
-                const safeH = total ? (d.Safe / total) * 200 : 0;
-                const modH = total ? (d.Moderate / total) * 200 : 0;
-                const sevH = total ? (d.Severe / total) * 200 : 0;
-                
-                return (
-                  <div key={idx} className="flex flex-col items-center flex-1 h-[200px] justify-end group relative">
-                    <div className="w-full max-w-[60px] flex flex-col justify-end h-full">
-                      <div style={{ height: `${sevH}px` }} className="bg-error w-full rounded-t-sm transition-all hover:opacity-80" title={`Severe: ${d.Severe}`} />
-                      <div style={{ height: `${modH}px` }} className="bg-tertiary w-full transition-all hover:opacity-80" title={`Moderate: ${d.Moderate}`} />
-                      <div style={{ height: `${safeH}px` }} className="bg-primary-container w-full transition-all hover:opacity-80" title={`Safe: ${d.Safe}`} />
-                    </div>
-                    <span className="text-xs text-on-surface-variant mt-3 text-center truncate w-full max-w-[80px]" title={d.major}>{d.major}</span>
-                  </div>
-                );
-              })}
+          <div className="bg-white rounded-3xl shadow-xl border-2 border-error overflow-hidden relative">
+            <div className="absolute top-0 left-0 w-full h-1 bg-error animate-pulse"></div>
+            <div className="p-6 border-b border-error/20 bg-error-container/10 flex justify-between items-center">
+              <h3 className="font-bold text-xl text-error">Critical Caseload</h3>
+              <span className="px-4 py-1 bg-error text-on-error rounded-full text-sm font-bold shadow-md">
+                {severeStudents.length} Students
+              </span>
             </div>
-            <div className="flex gap-6 mt-4 px-4 text-xs font-medium text-on-surface-variant">
-              <div className="flex items-center gap-2"><div className="w-3 h-3 bg-error rounded-full"></div> Severe</div>
-              <div className="flex items-center gap-2"><div className="w-3 h-3 bg-tertiary rounded-full"></div> Moderate</div>
-              <div className="flex items-center gap-2"><div className="w-3 h-3 bg-primary-container rounded-full"></div> Safe</div>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-3xl shadow-sm border border-outline-variant overflow-hidden">
-            <div className="p-6 border-b border-outline-variant bg-surface-container-lowest">
-              <h3 className="font-bold text-lg">Active Student Caseload</h3>
-            </div>
+            
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-surface-container-low text-on-surface-variant text-sm uppercase tracking-wider">
-                    <th className="p-4 font-semibold">Student</th>
-                    <th className="p-4 font-semibold">Academics</th>
-                    <th className="p-4 font-semibold">Attendance</th>
-                    <th className="p-4 font-semibold">Triage Status</th>
-                    <th className="p-4 font-semibold">Demo Actions</th>
+                  <tr className="bg-surface-container-lowest text-on-surface-variant text-sm uppercase tracking-wider">
+                    <th className="p-4 font-semibold">Decrypted Name</th>
+                    <th className="p-4 font-semibold">Decrypted Contact</th>
+                    <th className="p-4 font-semibold">Alert Trigger</th>
+                    <th className="p-4 font-semibold text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant/50">
-                  {students?.map((student) => {
-                    const latestMetrics = Array.isArray(student.juno_metrics) && student.juno_metrics.length > 0 ? student.juno_metrics[0] : null;
-                    const assessments = Array.isArray(student.assessments) ? student.assessments : [];
-                    const hasSevere = assessments.some(a => a.severity_tier === "Severe");
+                  {severeStudents.map((student) => {
+                    const decryptedName = decrypt(student.name);
+                    const decryptedPhone = decrypt(student.phone_number);
 
                     return (
-                      <tr key={student.id} className={`transition-colors hover:bg-surface-container-low/50 ${hasSevere ? "bg-error-container/10 border-l-4 border-l-error" : ""}`}>
+                      <tr key={student.id} className="transition-colors hover:bg-error-container/5">
                         <td className="p-4">
-                          <div className="font-medium text-on-surface">{student.name}</div>
-                          <div className="text-xs text-on-surface-variant">{student.major}</div>
+                          <div className="font-bold text-on-surface text-lg">{decryptedName}</div>
                         </td>
                         <td className="p-4">
-                          <span className={`px-2 py-1 rounded-full text-xs font-bold ${latestMetrics?.academic_score < 60 ? 'bg-error-container text-error' : 'bg-surface-container-high text-on-surface-variant'}`}>{latestMetrics?.academic_score || 100}%</span>
+                          <a href={`tel:${decryptedPhone}`} className="flex items-center gap-2 text-primary font-bold hover:underline">
+                            <span className="material-symbols-outlined text-sm">call</span>
+                            {decryptedPhone}
+                          </a>
                         </td>
                         <td className="p-4">
-                          <span className={`px-2 py-1 rounded-full text-xs font-bold ${latestMetrics?.attendance_percentage < 60 ? 'bg-error-container text-error' : 'bg-surface-container-high text-on-surface-variant'}`}>{latestMetrics?.attendance_percentage || 100}%</span>
+                          <span className="text-error font-bold text-sm flex items-center gap-1">
+                            <span className="material-symbols-outlined text-base">report</span>
+                            Clinical DASS-21 Severe
+                          </span>
                         </td>
-                        <td className="p-4">
-                          {hasSevere ? <span className="text-error font-bold text-sm">Priority Clinical Risk</span> : student.needs_assessment ? <span className="text-primary font-bold text-sm">Assessment Pending</span> : <span className="text-secondary font-bold text-sm">Stable</span>}
-                        </td>
-                        <td className="p-4">
-                          <form className="flex gap-2">
+                        <td className="p-4 text-right">
+                          <form>
                             <input type="hidden" name="studentId" value={student.id} />
-                            <button formAction={async (fd) => { "use server"; await triggerJunoDrop(fd.get("studentId") as string) }} className="p-2 bg-error/10 text-error hover:bg-error/20 rounded-lg text-xs font-bold" title="Trigger Drop">Trigger Drop</button>
-                            <button formAction={async (fd) => { "use server"; await resetTriageState(fd.get("studentId") as string) }} className="p-2 bg-surface-container-high text-on-surface hover:bg-outline-variant/30 rounded-lg text-xs font-bold" title="Reset Demo">Reset</button>
+                            <button 
+                              formAction={async (fd) => { "use server"; await resetTriageState(fd.get("studentId") as string) }} 
+                              className="px-4 py-2 bg-surface-container-high text-on-surface hover:bg-outline-variant/30 rounded-xl text-sm font-bold transition-colors"
+                              title="Dismiss after action is taken"
+                            >
+                              Dismiss Alert
+                            </button>
                           </form>
                         </td>
                       </tr>
                     );
                   })}
-                  {!students?.length && <tr><td colSpan={5} className="p-8 text-center text-on-surface-variant italic">No students in database. Run the SQL schema and insert a mock student!</td></tr>}
+                  
+                  {severeStudents.length === 0 && (
+                    <tr>
+                      <td colSpan={4} className="p-12 text-center text-on-surface-variant">
+                        <span className="material-symbols-outlined text-6xl text-primary/30 mb-4 block">check_circle</span>
+                        <p className="text-lg font-medium">No severe alerts active.</p>
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
