@@ -55,7 +55,7 @@ export default function VoluntaryAssessments({
             ) : (
               <Link
                 href="/assessment-specific"
-                className="w-full py-2 bg-tertiary text-on-tertiary text-center rounded-xl font-medium text-sm hover:bg-tertiary/90 transition-colors shadow-sm"
+                className="w-full py-2 bg-primary text-on-primary text-center rounded-xl font-medium text-sm hover:bg-primary/90 transition-colors shadow-sm"
               >
                 Take Assessment
               </Link>
