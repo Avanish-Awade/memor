@@ -37,6 +37,10 @@ export default function GuidedTour() {
     {
       title: "The Campus Counselor",
       content: "Your campus counselor is a trained professional here to listen and help you navigate academic or personal stress. Their services are 100% confidential and free for students. You will find their contact info on your dashboard."
+    },
+    {
+      title: "An Earnest Request",
+      content: "Please be completely honest when logging your daily mood or taking an assessment. We understand it can be hard to open up, but your responses are securely encrypted. We can only provide the right support if we know how you are truly feeling."
     }
   ];
 

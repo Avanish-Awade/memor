@@ -8,6 +8,7 @@ import MoodPopup from "@/components/MoodPopup";
 import GuidedTour from "@/components/GuidedTour";
 import WellnessSections from "@/components/WellnessSections";
 import RechartsMoodTrend from "@/components/RechartsMoodTrend";
+import VoluntaryAssessments from "@/components/VoluntaryAssessments";
 import { decrypt } from "@/utils/crypto";
 
 export default async function StudentDashboard() {
@@ -34,8 +35,32 @@ export default async function StudentDashboard() {
   // Decrypt name
   const decryptedName = decrypt(student.name);
 
-  // If the engine flagged them, show the modal overlay
-  const showAssessmentModal = student.needs_assessment === true;
+  // Fetch recent assessments to calculate cooldowns
+  const { data: recentAssessments } = await supabase
+    .from("assessments")
+    .select("questionnaire_type, created_at")
+    .eq("student_id", studentId)
+    .order("created_at", { ascending: false });
+
+  let ghqCooldownActive = false;
+  let dassCooldownActive = false;
+  
+  if (recentAssessments) {
+    const latestGHQ = recentAssessments.find((a: any) => a.questionnaire_type === "TIER_2_GENERAL");
+    if (latestGHQ) {
+      const daysSinceGHQ = (new Date().getTime() - new Date(latestGHQ.created_at).getTime()) / (1000 * 3600 * 24);
+      ghqCooldownActive = daysSinceGHQ < 3;
+    }
+
+    const latestDASS = recentAssessments.find((a: any) => a.questionnaire_type === "TIER_3_SPECIFIC");
+    if (latestDASS) {
+      const daysSinceDASS = (new Date().getTime() - new Date(latestDASS.created_at).getTime()) / (1000 * 3600 * 24);
+      dassCooldownActive = daysSinceDASS < 7;
+    }
+  }
+
+  // If the engine flagged them, show the modal overlay (only if GHQ cooldown is NOT active)
+  const showAssessmentModal = student.needs_assessment === true && !ghqCooldownActive;
 
   // Check if a mood was logged today
   const today = new Date();
@@ -125,6 +150,11 @@ export default async function StudentDashboard() {
           <WellnessSections />
           <RechartsMoodTrend />
         </div>
+
+        <VoluntaryAssessments 
+          ghqCooldownActive={ghqCooldownActive} 
+          dassCooldownActive={dassCooldownActive} 
+        />
       </main>
 
       {/* The Clinical Trigger Modal */}
